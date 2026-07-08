@@ -1,5 +1,6 @@
 package org.example.ticketbookingsystem.service;
 
+import org.example.ticketbookingsystem.entity.Booking;
 import org.example.ticketbookingsystem.repository.BookingRepository;
 import org.example.ticketbookingsystem.repository.EventRepository;
 import org.springframework.stereotype.Service;
@@ -24,6 +25,10 @@ public class BookingService {
     //    Проверяйте доступное количество билетов
     //    Обновляйте количество доступных билетов
     //    Создайте запись бронирования
+    @Transactional
+    public String bookTickets(String customerEmail, Integer tickerCount) {
+        Booking booking = new Booking(customerEmail, tickerCount, "PAY");
+    }
 
     // 2. cancelBooking - отмена бронирования
     //    Должна атомарно обновлять статус брони и возвращать билеты
