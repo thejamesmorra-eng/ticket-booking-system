@@ -1,13 +1,14 @@
 package org.example.ticketbookingsystem.entity;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "events")
+@Builder
 @Getter
 @Setter
 @NoArgsConstructor
@@ -22,4 +23,8 @@ public class Event {
 
     @Column(name = "available-tickets")
     private Integer availableTickets;
+
+    @OneToMany(mappedBy = "event", fetch = FetchType.LAZY)
+    @Builder.Default
+    private List<Booking> bookingList = new ArrayList<>();
 }

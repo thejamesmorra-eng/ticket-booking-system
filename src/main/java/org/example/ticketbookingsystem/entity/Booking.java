@@ -1,13 +1,11 @@
 package org.example.ticketbookingsystem.entity;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 @Entity
 @Table(name = "booking")
+@Builder
 @Getter
 @Setter
 @NoArgsConstructor
@@ -20,9 +18,13 @@ public class Booking {
     @Column(name = "customer-email")
     private String customerEmail;
 
-    @Column(name = "ticker-count")
-    private Integer tickerCount;
+    @Column(name = "ticket-count")
+    private Integer ticketCount;
 
     @Column(name = "status")
     private String status;
+
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "event_id")
+    private Event event;
 }
