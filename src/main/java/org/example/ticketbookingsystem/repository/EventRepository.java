@@ -15,4 +15,5 @@ public interface EventRepository extends JpaRepository<Event, Long> {
     @Query("SELECT e FROM Event e WHERE e.id = :eventId")
     Optional<Event> findByIdWithLock(@Param("eventId") Long eventId);
 
+
 }
