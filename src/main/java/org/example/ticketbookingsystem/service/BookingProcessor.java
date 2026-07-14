@@ -1,6 +1,7 @@
 package org.example.ticketbookingsystem.service;
 
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.example.ticketbookingsystem.entity.Booking;
 import org.example.ticketbookingsystem.entity.Event;
 import org.example.ticketbookingsystem.exceptions.SoldOutException;
@@ -13,12 +14,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
-@Transactional(
-        propagation = Propagation.REQUIRED,
-        isolation = Isolation.READ_COMMITTED,
-        timeout = 5,
-        rollbackFor = Exception.class
-)
+@Slf4j
 public class BookingProcessor {
 
     private final EventService eventService;
@@ -29,7 +25,15 @@ public class BookingProcessor {
     //    Проверяйте доступное количество билетов
     //    Обновляйте количество доступных билетов
     //    Создайте запись бронирования
+    @Transactional(
+            propagation = Propagation.REQUIRED,
+            isolation = Isolation.READ_COMMITTED,
+            timeout = 5,
+            rollbackFor = Exception.class
+    )
     public void bookTickets(Long eventId, String customerEmail, int ticketCount) {
+        log.info("Booking tickets: eventId={}, email={}, count={}", eventId, customerEmail, ticketCount);
+
         if (customerEmail.isBlank()) {
             throw new IllegalArgumentException("ERROR: Not valid email value");
         }
@@ -56,5 +60,7 @@ public class BookingProcessor {
         event.getBookingList().add(booking);
 
         bookingRepository.save(booking);
+
+        log.info("Booking created successfully: id={}, tickets={}", booking.getId(), ticketCount);
     }
 }

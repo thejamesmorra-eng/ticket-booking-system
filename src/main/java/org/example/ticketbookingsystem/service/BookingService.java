@@ -2,6 +2,7 @@ package org.example.ticketbookingsystem.service;
 
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.example.ticketbookingsystem.dto.BookingRequestDto;
 import org.example.ticketbookingsystem.entity.Booking;
 import org.example.ticketbookingsystem.entity.Event;
@@ -17,12 +18,7 @@ import java.util.List;
 
 @Service
 @RequiredArgsConstructor
-@Transactional(
-        propagation = Propagation.REQUIRED,
-        isolation = Isolation.READ_COMMITTED,
-        timeout = 5,
-        rollbackFor = Exception.class
-)
+@Slf4j
 public class BookingService {
 
     private final BookingRepository bookingRepository;
@@ -31,7 +27,15 @@ public class BookingService {
 
     // 2. cancelBooking - отмена бронирования
     //    Должна атомарно обновлять статус брони и возвращать билеты
+    @Transactional(
+            propagation = Propagation.REQUIRED,
+            isolation = Isolation.READ_COMMITTED,
+            timeout = 5,
+            rollbackFor = Exception.class
+    )
     public void cancelBooking(Long bookingId) {
+        log.info("Cancelling booking with id: {}", bookingId);
+
         Booking bookingToCancel = bookingRepository.findById(bookingId)
                 .orElseThrow(() -> new EntityNotFoundException("ERROR: Booking not found with id: " + bookingId));
 
@@ -46,6 +50,8 @@ public class BookingService {
         bookingToCancel.setStatus(BookingStatus.CANCELLED);
 
         event.getBookingList().remove(bookingToCancel);
+
+        log.info("Cancelling booking with id: {} is completed successfully", bookingId);
     }
 
     // 4. processBatchBookings - обработка нескольких бронирований в одной транзакции
@@ -61,8 +67,12 @@ public class BookingService {
             throw new IllegalArgumentException("ERROR: Booking requests list cannot be empty");
         }
 
+        log.info("Processing batch bookings: {} requests", bookingList.size());
+
         for (BookingRequestDto booking : bookingList) {
             bookingProcessor.bookTickets(booking.eventId(), booking.customerEmail(), booking.ticketCount());
         }
+
+        log.info("Batch processing completed successfully: {} bookings", bookingList.size());
     }
 }
