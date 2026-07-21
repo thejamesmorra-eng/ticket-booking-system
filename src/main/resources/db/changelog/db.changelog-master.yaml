@@ -1,0 +1,7 @@
+databaseChangeLog:
+  - include:
+      file: db/changelog/001_create_event_and_booking.sql
+  - include:
+      file: db/changelog/002_add_customer_phone.sql
+  - include:
+      file: db/changelog/003_add_customer_address.sql

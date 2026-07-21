@@ -21,7 +21,7 @@ public class Event {
     @Column(name = "name")
     private String name;
 
-    @Column(name = "available-tickets")
+    @Column(name = "available_tickets")
     private Integer availableTickets;
 
     @OneToMany(mappedBy = "event", fetch = FetchType.LAZY)

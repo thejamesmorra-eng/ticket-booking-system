@@ -15,10 +15,16 @@ public class Booking {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "customer-email")
+    @Column(name = "customer_email")
     private String customerEmail;
 
-    @Column(name = "ticket-count")
+    @Column(name = "phone_number")
+    private String customerPhone;
+
+    @Column(name = "customer_address")
+    private String customerAddress;
+
+    @Column(name = "ticket_count")
     private Integer ticketCount;
 
     @Column(name = "status")
